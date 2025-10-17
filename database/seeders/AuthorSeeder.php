@@ -3,18 +3,44 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Author;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class AuthorSeeder extends Seeder
 {
     public function run(): void
     {
-        Author::insert([
-            ['name' => 'J.K. Rowling', 'biography' => 'Penulis seri Harry Potter.'],
-            ['name' => 'George R.R. Martin', 'biography' => 'Penulis Game of Thrones.'],
-            ['name' => 'J.R.R. Tolkien', 'biography' => 'Penulis The Lord of the Rings.'],
-            ['name' => 'Haruki Murakami', 'biography' => 'Penulis dari Jepang.'],
-            ['name' => 'Agatha Christie', 'biography' => 'Penulis novel misteri terkenal.'],
+        DB::table('authors')->insert([
+            [
+                'name' => 'J.K. Rowling',
+                'country' => 'United Kingdom',
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'name' => 'George R.R. Martin',
+                'country' => 'United States',
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'name' => 'Haruki Murakami',
+                'country' => 'Japan',
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'name' => 'Paulo Coelho',
+                'country' => 'Brazil',
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'name' => 'Agatha Christie',
+                'country' => 'United Kingdom',
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
         ]);
     }
 }

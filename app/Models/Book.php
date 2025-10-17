@@ -9,9 +9,10 @@ class Book extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'title',
-        'price',
-        'author_id',
-    ];
+    protected $fillable = ['title', 'author_id', 'published_year'];
+
+    public function author()
+    {
+        return $this->belongsTo(Author::class);
+    }
 }
