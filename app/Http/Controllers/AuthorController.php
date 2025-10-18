@@ -7,17 +7,25 @@ use Illuminate\Http\Request;
 
 class AuthorController extends Controller
 {
+    // Menampilkan semua data author
     public function index()
     {
         return response()->json(Author::all());
     }
 
-    public function show($id)
+    // Menyimpan data author baru
+    public function store(Request $request)
     {
-        $author = Author::find($id);
-        if (!$author) {
-            return response()->json(['message' => 'Author not found'], 404);
-        }
-        return response()->json($author);
+        $request->validate([
+            'name'  => 'required|string|max:255',
+            'email' => 'required|email|unique:authors',
+        ]);
+
+        $author = Author::create([
+            'name'  => $request->name,
+            'email' => $request->email,
+        ]);
+
+        return response()->json($author, 201);
     }
 }

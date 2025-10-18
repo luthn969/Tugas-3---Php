@@ -9,10 +9,5 @@ class Author extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'country'];
-
-    public function books()
-    {
-        return $this->hasMany(Book::class);
-    }
+    protected $fillable = ['name', 'email'];
 }

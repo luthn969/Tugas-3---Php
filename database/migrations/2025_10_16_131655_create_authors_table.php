@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('authors', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('country')->nullable(); // kolom country sesuai seeder
+            $table->string('email')->nullable(); // kolom country sesuai seeder
             $table->timestamps();
         });
     }
